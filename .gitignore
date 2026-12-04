@@ -1,0 +1,6 @@
+.shots/
+.probe/
+probe*
+.env
+*.log
+tmp/

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой идеальный город</title>
+<meta name="theme-color" content="#F3EADA">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome">
+    <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true">
+      <polygon points="20,4 36,13 36,27 20,36 4,27 4,13" fill="#C4623F"/>
+      <polygon points="20,4 36,13 20,22 4,13" fill="#D98E63"/>
+      <polygon points="20,22 36,13 36,27 20,36" fill="#A44E31"/>
+      <rect x="15.5" y="19" width="4" height="7" fill="#FFFBF4" opacity=".92"/>
+      <rect x="23" y="16" width="4" height="7" fill="#FFFBF4" opacity=".72"/>
+    </svg>
+    <span class="brandtext">Мой идеальный город</span>
+  </a>
+  <nav id="cityChips" class="chips" aria-label="Мои города"></nav>
+  <button id="newCityBtn" class="btn btn-ghost" type="button">Новый город</button>
+</header>
+<main id="screen" class="screen"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js?v=2"></script>
+<script src="js/city.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
