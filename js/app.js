@@ -305,13 +305,15 @@ function renderCity() {
       if (it.need === "sea" && !loc.features.sea) { /* всё равно показываем, но помечаем */ }
       var q = qualityOf(it, city.loc), g = gradeOf(q);
       var out = outputOf(it, city.loc);
-      var can = city.res.money >= it.cost && city.res.mat >= it.built && used < maxSlots;
+      var noSlot = used >= maxSlots, noMoney = city.res.money < it.cost;
+      var can = !noSlot && !noMoney;
+      var why = noSlot ? "нет свободных участков" : (noMoney ? "не хватает " + Math.ceil(it.cost - city.res.money) + " казны" : "");
       panel += '<div class="bcard ' + g.k + '">' +
         '<div class="bc-top"><b>' + it.name + '</b><span class="grade ' + g.k + '">' + g.t + '</span></div>' +
         '<p class="bc-desc">' + it.desc + '</p>' +
         '<div class="bc-out">' + outText(out) + '<span class="q">качество земли ' + q + '</span></div>' +
         '<p class="bc-bad">' + (g.k === "great" || g.k === "ok" ? it.bad : it.bad) + '</p>' +
-        '<div class="bc-foot"><span class="price">' + it.cost + ' казны · ' + it.built + ' мат.</span>' +
+        '<div class="bc-foot"><span class="price">' + it.cost + ' казны' + (why ? ' · <b class="no">' + why + '</b>' : '') + '</span>' +
         '<button class="btn btn-primary btn-sm" data-act="buy" data-id="' + it.id + '"' + (can ? "" : " disabled") + '>Купить</button></div>' +
       '</div>';
     }
@@ -323,12 +325,14 @@ function renderCity() {
       var bi = BUILD[b];
       var has = false;
       for (var pi = 0; pi < city.plots.length; pi++) if (city.plots[pi].t === bi.id) has = true;
-      var canB = city.res.money >= bi.cost && city.res.mat >= bi.mat && used < maxSlots && !(bi.once && has);
+      var bNoSlot = used >= maxSlots, bNoMoney = city.res.money < bi.cost, bNoMat = city.res.mat < bi.mat;
+      var canB = !bNoSlot && !bNoMoney && !bNoMat && !(bi.once && has);
+      var bWhy = bNoSlot ? "нет свободных участков" : (bNoMoney ? "не хватает " + Math.ceil(bi.cost - city.res.money) + " казны" : (bNoMat ? "не хватает " + (bi.mat - city.res.mat) + " мат." : ""));
       panel += '<div class="bcard plain">' +
         '<div class="bc-top"><b>' + bi.name + '</b>' + (bi.once && has ? '<span class="grade ok">построено</span>' : '') + '</div>' +
         '<p class="bc-desc">' + bi.desc + '</p>' +
         '<div class="bc-out">' + effText(bi.eff) + '</div>' +
-        '<div class="bc-foot"><span class="price">' + bi.cost + ' казны · ' + bi.mat + ' мат.</span>' +
+        '<div class="bc-foot"><span class="price">' + bi.cost + ' казны · ' + bi.mat + ' мат.' + (bWhy ? ' · <b class="no">' + bWhy + '</b>' : '') + '</span>' +
         '<button class="btn btn-ghost btn-sm" data-act="build" data-id="' + bi.id + '"' + (canB ? "" : " disabled") + '>Построить</button></div>' +
       '</div>';
     }
@@ -444,7 +448,7 @@ function doBuy(id) {
   var city = find(S.cities, S.cur); var it = find(SHOP, id);
   if (!city || !it) return;
   if (usedSlots(city) >= slotsOf(city)) return flash("Свободных участков нет. Расширь город в «Действиях».");
-  var err = pay(city, it.cost, it.built);
+  var err = pay(city, it.cost, 0);
   if (err) return flash(err);
   if (!addPlot(city, it.id)) return flash("Не нашлось места под постройку.");
   cityLog(city, "Куплено: " + it.name + ". " + outText(outputOf(it, city.loc)) + " в день.");
