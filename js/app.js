@@ -26,8 +26,8 @@ function save() {
 
 function demoPlots(seed) {
   var base = [
-    [3,3,"townhall",2],[2,2,"house",2],[4,2,"house",2],[2,4,"house",1],[4,4,"house",2],
-    [1,3,"market",1],[5,3,"park",1],[3,1,"tavern",1],[3,5,"workshop",1],[1,5,"field",1],[5,1,"windmill",1]
+    [3,3,"townhall",2],[1,2,"house",2],[5,2,"house",2],[2,5,"house",1],[4,5,"house",2],
+    [1,4,"market",1],[5,4,"park",1],[2,1,"tavern",1],[3,6,"workshop",1],[1,6,"field",1],[6,1,"windmill",1]
   ];
   var out = [];
   for (var i = 0; i < base.length; i++) out.push({ x: base[i][0], y: base[i][1], t: base[i][2], lvl: base[i][3] });
@@ -181,8 +181,16 @@ function renderWizard() {
         '<span>' + v + '</span>' +
         '<button data-act="pt" data-id="' + rr.id + '" data-val="5"' + (w.budget <= 0 ? " disabled" : "") + '>+</button></div></div>';
     }
+    var rows = '<div><span>Казна</span><b>' + money(120 + w.pts.money * 12) + '</b></div>' +
+      '<div><span>Еда</span><b>' + Math.round(w.pts.food * 1.5) + '</b></div>' +
+      '<div><span>Материалы</span><b>' + Math.round(w.pts.mat * 1.5) + '</b></div>' +
+      '<div><span>Энергия</span><b>' + w.pts.energy + '</b></div>' +
+      '<div><span>Вода</span><b>' + w.pts.water + '</b></div>' +
+      '<div><span>Люди</span><b>' + Math.round(w.pts.people * 1.2) + '</b></div>';
     body += '</div><div class="budget"><div class="bnum">' + w.budget + '</div><div class="blbl">свободных баллов</div>' +
-      '<p>Разложи стартовый капитал. Потом его можно пополнить налогами и бизнесом.</p></div></div>';
+      '<div class="bnote">хватит на ' + (6 + w.budget) + ' улучшений</div>' +
+      '<div class="bsum">' + rows + '</div>' +
+      '<p>Это будет стартовый запас города. Дальше казна растёт с налогов каждый день.</p></div></div>';
   }
 
   if (step === 4) {
@@ -397,12 +405,14 @@ function nextDay(city) {
     if (find(BUILD, p.t)) bld++;
   }
   var tax = polOpt(city, "tax");
-  var rate = tax.id === "low" ? 0.16 : tax.id === "high" ? 0.58 : 0.34;
-  inc.money += city.res.people * rate;
+  var rate = tax.id === "low" ? 0.30 : tax.id === "high" ? 0.95 : 0.62;
+  var taxes = Math.round(city.res.people * rate) + bus * 2;
   for (var g = 0; g < POLS.length; g++) {
     var op = find(POLS[g].opts, city.pol[POLS[g].id]);
-    if (op && op.eff.money) inc.money += op.eff.money * 0.6;
+    if (op && op.eff.money) taxes += Math.round(op.eff.money * 0.8);
   }
+  taxes = Math.max(0, taxes);
+  inc.money += taxes;
   var upkeep = bus * 3 + bld * 1 + Math.round(city.res.people * 0.25);
   var eat = Math.round(city.res.people * 0.13);
   inc.money -= upkeep;
@@ -422,7 +432,7 @@ function nextDay(city) {
     city.res.people += grow;
   }
   city.day++;
-  var line = "Казна " + (inc.money >= 0 ? "+" : "") + Math.round(inc.money) + ", еда " + (inc.food >= 0 ? "+" : "") + Math.round(inc.food) + ". Содержание " + upkeep + ", съели " + eat + ".";
+  var line = "Налоги: +" + taxes + ", содержание: −" + upkeep + ", еда: " + (inc.food >= 0 ? "+" : "") + Math.round(inc.food) + ". В казне " + money(city.res.money) + ".";
   if (!bus && !bld) line = "Пока ничего не построено: город живёт на стартовые запасы.";
   cityLog(city, line);
   if (city.stats.happy < 35) cityLog(city, "Жители недовольны. Налоги или экология просят внимания.");
@@ -587,9 +597,14 @@ renderChips();
 (function () {
   var q = location.search || "";
   if (q.indexOf("demo") < 0) return;
-  if (q.indexOf("wiz") >= 0) { startWizard(); S.wiz.loc = "valley"; S.wiz.mat = "wood"; S.wiz.step = 0; renderWizard(); return; }
+  if (q.indexOf("wiz") >= 0) {
+    startWizard(); S.wiz.loc = "valley"; S.wiz.mat = "wood";
+    var sm = q.match(/step=(\d)/);
+    S.wiz.step = sm ? Math.min(4, parseInt(sm[1], 10)) : 0;
+    renderWizard(); return;
+  }
   if (q.indexOf("city") < 0) return;
-  var w = { loc: "coast", mat: "stone", name: "Бриз", pts: { money: 6, food: 3, mat: 5, energy: 2, water: 2, people: 6 }, pol: { tax: "mid", trade: "open", eco: "green", school: "basic" } };
+  var w = { loc: "coast", mat: "stone", name: "Бриз", pts: { money: 6, food: 3, mat: 5, energy: 2, water: 2, people: 6 }, pol: { tax: "mid", open: "open", eco: "green", school: "basic" } };
   S.wiz = w;
   foundCity();
   var c = find(S.cities, S.cur);

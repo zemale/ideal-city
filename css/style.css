@@ -137,7 +137,7 @@ a{color:inherit}
 .loc-card{background:#fff;border:2px solid var(--line2);border-radius:18px;overflow:hidden;
   padding:0;text-align:left;box-shadow:var(--shadow-sm);transition:.16s;display:block;width:100%}
 .loc-card:hover{transform:translateY(-3px);border-color:#FFD3D9;box-shadow:var(--shadow)}
-.loc-card.sel{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,84,112,.14),var(--shadow)}
+.loc-card.sel,.loc-card.on{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,84,112,.14),var(--shadow)}
 .loc-art{height:112px;overflow:hidden;background:#E7F5F2}
 .loc-art svg{width:100%;height:100%;display:block}
 .loc-body{padding:12px 14px 14px}
@@ -169,7 +169,7 @@ a{color:inherit}
 .mat-card{border:2px solid var(--line2);background:#fff;border-radius:16px;padding:10px;text-align:center;
   transition:.15s;box-shadow:var(--shadow-sm)}
 .mat-card:hover{border-color:#FFD3D9}
-.mat-card.sel{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,84,112,.12)}
+.mat-card.sel,.mat-card.on{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,84,112,.12)}
 .mat-card .swatch{height:52px;border-radius:11px;margin-bottom:8px;position:relative;overflow:hidden}
 .mat-card .swatch:after{content:"";position:absolute;inset:0;
   background:linear-gradient(135deg,rgba(255,255,255,.42) 0 26%,transparent 26% 100%)}
@@ -218,7 +218,7 @@ a{color:inherit}
   border-radius:12px;padding:9px 12px;margin-bottom:7px;font-size:13px;font-weight:600;transition:.14s;color:var(--ink2)}
 .opt:last-child{margin-bottom:0}
 .opt:hover{border-color:#FFD3D9;background:#FFF6F4}
-.opt.active{border-color:var(--coral);background:#FFF0EC;color:var(--ink);box-shadow:0 0 0 3px rgba(255,84,112,.09)}
+.opt.active,.opt.on{border-color:var(--coral);background:#FFF0EC;color:var(--ink);box-shadow:0 0 0 3px rgba(255,84,112,.09)}
 .opt small{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:500}
 
 .wiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
@@ -316,4 +316,85 @@ a{color:inherit}
 @media(max-width:620px){
   .statbar{grid-template-columns:repeat(2,1fr)}
   .city-top{gap:10px}
+}
+
+/* ---------- мастер: сетка под разметку ---------- */
+.wiz-body{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start}
+.wiz-main{min-width:0}
+.wiz-side{position:sticky;top:82px;display:grid;gap:10px;background:#fff;
+  border:1.5px solid var(--line2);border-radius:22px;padding:14px;box-shadow:var(--shadow-sm)}
+.side-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side-art{background:#DFF3F0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.side-art svg{display:block;width:100%;height:auto}
+.side-loc{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.side-loc b{font-size:14.5px}
+.side-loc span{font-size:12px;color:var(--muted)}
+.side-note{font-size:12px;color:var(--muted);line-height:1.45}
+.wiz-nav{display:flex;align-items:center;gap:14px;margin-top:26px}
+.wiz-nav .progress{flex:1;min-width:60px;height:6px;border-radius:4px;background:#F3EBE3;overflow:hidden}
+.wiz-nav .progress i{display:block;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .25s}
+
+/* локации */
+.loc-body h3{font-size:17px;margin-bottom:2px}
+.loc-body p{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.tags span{font-size:11px;padding:3px 8px;border-radius:999px;background:#F5EEE7;color:#8A7361;font-weight:600}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:9px;font-size:10.5px;line-height:1.35}
+.pc .pros{color:#0E9C79}
+.pc .cons{color:#C4453B}
+.pc i{font-style:normal;font-weight:800}
+
+/* название */
+.name-step{max-width:520px;margin:0 auto}
+.lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;text-align:center}
+.suggest .sug{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+  font-size:12.5px;color:var(--ink2);font-weight:600}
+.suggest .sug:hover{border-color:var(--coral);color:var(--coral-d);background:#FFF6F4}
+.name-preview{margin-top:26px;background:linear-gradient(180deg,#FFF3EC,#FFFCF8);
+  border:1.5px dashed #FFC9D2;border-radius:20px;padding:18px 20px;text-align:center}
+.np-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#C08A76;font-weight:800}
+.np-value{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;margin-top:8px}
+
+/* ресурсы */
+.res-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:stretch}
+.res-row{grid-template-columns:34px minmax(0,1fr) auto}
+.res-row .dot{width:12px;height:12px;border-radius:50%;justify-self:center;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.res-row .res-name b{display:block;font-size:14px}
+.res-row .res-name small{color:var(--muted);font-size:11.5px}
+.stepper span{min-width:26px;text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.budget{display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0;text-align:center;
+  background:#fff;border:1.5px solid var(--line2);border-radius:20px;padding:20px 18px;box-shadow:var(--shadow-sm)}
+.budget .blbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.budget .bnum{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--coral)}
+.budget .bnote{font-size:12px;color:var(--muted);font-weight:600}
+.budget .bsum{display:grid;gap:7px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line2)}
+.budget .bsum div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
+.budget .bsum b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.budget p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.45}
+
+/* политика */
+.pol-group{background:#fff;border:1.5px solid var(--line2);border-radius:18px;padding:14px 15px;box-shadow:var(--shadow-sm)}
+.pol-group h3{font-size:14.5px;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.opt b{display:block;font-size:13.5px}
+.opt.on b{color:var(--coral-d)}
+.opt.on b:after{content:" ✓";font-weight:800}
+
+/* город */
+.city-top-right{margin-left:auto}
+.bcard.plain{background:#FFFCF8}
+.city-card .new-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+
+@media(max-width:960px){
+  .wiz-body{grid-template-columns:1fr}
+  .wiz-side{position:static;order:-1}
+  .res-wrap{grid-template-columns:1fr}
+  .budget{align-items:center}
+  .budget .bsum{width:100%}
+}
+@media(max-width:620px){
+  .loc-grid{grid-template-columns:1fr}
+  .mat-grid{grid-template-columns:repeat(2,1fr)}
+  .pol-grid{grid-template-columns:1fr}
+  .pc{grid-template-columns:1fr}
 }

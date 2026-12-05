@@ -80,13 +80,13 @@ var IsoCity = (function () {
     var wall = mat.wall, wall2 = mat.wall2, roofC = mat.roof, trim = mat.trim;
     var s = "";
     if (t === "house" || t === "tavern" || t === "workshop" || t === "market" || t === "sawmill") {
-      var w = t === "house" ? 30 : 34, h = 22 + (lvl-1)*4;
-      s += shadow(cx, cy+8, 20, 7, 0.12);
-      s += box(cx, cy+6, w, h, shade(wall, 0.10), wall2, shade(wall, -0.10));
-      if (t === "tavern") s += poly([[cx-9, cy-5],[cx+9, cy-5],[cx+9, cy-1],[cx-9, cy-1]], roofC);
-      s += roof(cx, cy+6, w, h, 15, roofC, shade(roofC, -0.22));
-      s += win(cx, cy+6, w, h, 0.18, 0.40, 0.34, 0.62, "L", trim);
-      s += win(cx, cy+6, w, h, 0.55, 0.78, 0.36, 0.64, "R", trim);
+      var w = t === "house" ? 23 : 27, h = 17 + (lvl-1)*3;
+      s += shadow(cx, cy+6, 16, 5.5, 0.14);
+      s += box(cx, cy+3, w, h, shade(wall, 0.10), wall2, shade(wall, -0.10));
+      if (t === "tavern") s += poly([[cx-8, cy-4],[cx+8, cy-4],[cx+8, cy-0.5],[cx-8, cy-0.5]], roofC);
+      s += roof(cx, cy+3, w, h, 10, roofC, shade(roofC, -0.22));
+      s += win(cx, cy+3, w, h, 0.16, 0.38, 0.34, 0.62, "L", trim);
+      s += win(cx, cy+3, w, h, 0.56, 0.80, 0.36, 0.64, "R", trim);
       if (t === "market") {
         s += "<rect x=\"" + (cx+16) + "\" y=\"" + (cy+2) + "\" width=\"" + 16 + "\" height=\"" + 3 + "\" rx=\"1.5\" fill=\"" + roofC + "\"/>";
         s += "<rect x=\"" + (cx+17) + "\" y=\"" + (cy+5) + "\" width=\"2\" height=\"" + 8 + "\" fill=\"#8A6440\"/>";
@@ -95,24 +95,24 @@ var IsoCity = (function () {
       return s;
     }
     if (t === "townhall") {
-      s += shadow(cx, cy+10, 26, 9, 0.13);
-      s += box(cx, cy+6, 44, 34, shade(wall, 0.12), wall2, shade(wall, -0.10));
-      s += box(cx, cy-6, 20, 16, shade(wall, 0.18), shade(wall, -0.06), shade(wall, -0.16));
-      s += roof(cx, cy-6, 20, 16, 12, roofC, shade(roofC, -0.22));
-      s += roof(cx, cy+6, 44, 34, 10, shade(roofC, 0.06), shade(roofC, -0.2));
-      s += "<rect x=\"" + (cx-2) + "\" y=\"" + (cy-38) + "\" width=\"2\" height=\"14\" fill=\"#6B7A90\"/>";
-      s += "<polygon points=\"" + (cx+0) + "," + (cy-38) + " " + (cx+12) + "," + (cy-34) + " " + (cx+0) + "," + (cy-30) + "\" fill=\"#FFB302\"/>";
+      s += shadow(cx, cy+8, 21, 7, 0.14);
+      s += box(cx, cy+3, 34, 25, shade(wall, 0.12), wall2, shade(wall, -0.10));
+      s += box(cx, cy-5, 15, 12, shade(wall, 0.18), shade(wall, -0.06), shade(wall, -0.16));
+      s += roof(cx, cy-5, 15, 12, 9, roofC, shade(roofC, -0.22));
+      s += roof(cx, cy+3, 34, 25, 7, shade(roofC, 0.06), shade(roofC, -0.2));
+      s += "<rect x=\"" + (cx-1.5) + "\" y=\"" + (cy-27) + "\" width=\"2\" height=\"11\" fill=\"#6B7A90\"/>";
+      s += "<polygon points=\"" + (cx+0) + "," + (cy-27) + " " + (cx+10) + "," + (cy-24) + " " + (cx+0) + "," + (cy-21) + "\" fill=\"#FFB302\"/>";
       return s;
     }
     if (t === "school" || t === "hospital") {
-      s += shadow(cx, cy+8, 22, 7, 0.12);
-      s += box(cx, cy+6, 36, 26, shade(wall, 0.12), wall2, shade(wall, -0.08));
-      s += roof(cx, cy+6, 36, 26, 12, roofC, shade(roofC, -0.2));
-      s += win(cx, cy+6, 36, 26, 0.12, 0.32, 0.32, 0.60, "L", trim);
-      s += win(cx, cy+6, 36, 26, 0.40, 0.60, 0.32, 0.60, "L", trim);
-      s += win(cx, cy+6, 36, 26, 0.52, 0.74, 0.34, 0.62, "R", trim);
-      if (t === "hospital") s += "<rect x=\"" + (cx-1.5) + "\" y=\"" + (cy-33) + "\" width=\"3\" height=\"11\" fill=\"#E33A57\"/><rect x=\"" + (cx-5.5) + "\" y=\"" + (cy-29) + "\" width=\"11\" height=\"3\" fill=\"#E33A57\"/>";
-      if (t === "school") s += "<circle cx=\"" + cx + "\" cy=\"" + (cy-30) + "\" r=\"4\" fill=\"#FFF6E6\" stroke=\"" + shade(roofC,-0.3) + "\" stroke-width=\"1.4\"/>";
+      s += shadow(cx, cy+7, 18, 6, 0.14);
+      s += box(cx, cy+3, 30, 21, shade(wall, 0.12), wall2, shade(wall, -0.08));
+      s += roof(cx, cy+3, 30, 21, 9, roofC, shade(roofC, -0.2));
+      s += win(cx, cy+3, 30, 21, 0.12, 0.32, 0.32, 0.60, "L", trim);
+      s += win(cx, cy+3, 30, 21, 0.40, 0.60, 0.32, 0.60, "L", trim);
+      s += win(cx, cy+3, 30, 21, 0.52, 0.74, 0.34, 0.62, "R", trim);
+      if (t === "hospital") s += "<rect x=\"" + (cx-1.5) + "\" y=\"" + (cy-26) + "\" width=\"3\" height=\"10\" fill=\"#E33A57\"/><rect x=\"" + (cx-5) + "\" y=\"" + (cy-22.5) + "\" width=\"10\" height=\"3\" fill=\"#E33A57\"/>";
+      if (t === "school") s += "<circle cx=\"" + cx + "\" cy=\"" + (cy-24) + "\" r=\"3.6\" fill=\"#FFF6E6\" stroke=\"" + shade(roofC,-0.3) + "\" stroke-width=\"1.4\"/>";
       return s;
     }
     if (t === "wall") {
@@ -282,6 +282,7 @@ var IsoCity = (function () {
 
     var map = {};
     (city.plots || []).forEach(function (p) { map[p.x + "," + p.y] = p; });
+    var blds = [];
 
     for (var d2 = 0; d2 < N*2-1; d2++) {
       for (var x = 0; x < N; x++) {
@@ -305,8 +306,14 @@ var IsoCity = (function () {
           }
         }
         var p = map[x + "," + y];
-        if (p) out.push(plotArt(p, cx, cy, mat, loc));
+        if (p) blds.push({ d: x + y, x: x, cy: cy, p: p, cx: cx });
       }
+    }
+
+    /* постройки отдельным проходом: дальние раньше, ближние поверх */
+    blds.sort(function (a, b) { return a.d - b.d || a.x - b.x; });
+    for (var bi = 0; bi < blds.length; bi++) {
+      out.push(plotArt(blds[bi].p, blds[bi].cx, blds[bi].cy, mat, loc));
     }
     out.push("</svg>");
     return out.join("");
