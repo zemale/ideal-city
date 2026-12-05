@@ -299,7 +299,9 @@ function renderCity() {
 
   var panel = "";
   if (S.tab === "shop") {
-    panel = '<p class="panel-note">Доход зависит от земли. <b>' + loc.name + '</b>: ' + loc.tags.join(", ") + '.</p><div class="cards">';
+    panel = '<p class="panel-note">Доход зависит от земли. <b>' + loc.name + '</b>: ' + loc.tags.join(", ") + '.</p>' +
+      (used >= maxSlots ? '<div class="slot-alert"><b>Участки заняты: ' + used + ' из ' + maxSlots + '.</b> Новый бизнес ставить некуда — сначала расширь город.<button class="btn btn-dark btn-sm" data-act="act" data-id="expand"' + (city.res.money >= 150 ? "" : " disabled") + '>Расширить +4 · 150 казны</button></div>' : '') +
+      '<div class="cards">';
     for (var s = 0; s < SHOP.length; s++) {
       var it = SHOP[s];
       if (it.need === "sea" && !loc.features.sea) { /* всё равно показываем, но помечаем */ }
@@ -474,7 +476,7 @@ function doAct(id) {
   var city = find(S.cities, S.cur); var ac = find(ACTS, id);
   if (!city || !ac) return;
   if (id === "expand") {
-    if (usedSlots(city) >= slotsOf(city)) return flash("Уже есть свободные участки — сначала застрой их.");
+    if (usedSlots(city) < slotsOf(city)) return flash("Свободные участки ещё есть — сначала застрой их.");
     var errE = pay(city, ac.cost, 0);
     if (errE) return flash(errE);
     city.expand = (city.expand || 0) + 1;
@@ -548,6 +550,12 @@ document.addEventListener("click", function (ev) {
   if (act === "open") { openCity(id); return; }
   if (act === "home") { S.scr = "home"; renderHome(); return; }
   if (act === "scrollCities") { var b = document.getElementById("citiesBlock"); if (b) b.scrollIntoView({ behavior: "smooth" }); return; }
+  if (act === "tab") { S.tab = id; renderCity(); return; }
+  if (act === "buy") { doBuy(id); return; }
+  if (act === "build") { doBuild(id); return; }
+  if (act === "act") { doAct(id); return; }
+  if (act === "day") { var c = find(S.cities, S.cur); if (c) { nextDay(c); save(); renderCity(); } return; }
+  /* дальше — только мастер основания */
   if (!S.wiz) return;
   if (act === "loc") { S.wiz.loc = id; renderWizard(); return; }
   if (act === "mat") { S.wiz.mat = id; renderWizard(); return; }
@@ -565,11 +573,6 @@ document.addEventListener("click", function (ev) {
   if (act === "back") { if (S.wiz.step > 0) S.wiz.step--; renderWizard(); return; }
   if (act === "next") { if (S.wiz.step < STEPS.length - 1) S.wiz.step++; renderWizard(); return; }
   if (act === "found") { foundCity(); return; }
-  if (act === "tab") { S.tab = id; renderCity(); return; }
-  if (act === "buy") { doBuy(id); return; }
-  if (act === "build") { doBuild(id); return; }
-  if (act === "act") { doAct(id); return; }
-  if (act === "day") { var c = find(S.cities, S.cur); if (c) { nextDay(c); save(); renderCity(); } return; }
 });
 
 /* ---------- старт ---------- */
